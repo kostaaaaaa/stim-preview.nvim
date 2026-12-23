@@ -1,0 +1,22 @@
+[package]
+name = "stim-render"
+version = "0.1.0"
+edition = "2021"
+description = "Stim circuit tracker and renderer for stim-preview.nvim"
+publish = false
+
+[[bin]]
+name = "stim-render"
+path = "src/main.rs"
+
+[dependencies]
+png = "0.17"
+ratex-katex-fonts = "0.1.16"
+serde_json = "1.0.157"
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+ttf-parser = "0.25"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
